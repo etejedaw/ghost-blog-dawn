@@ -8,3 +8,4 @@ assets/built/
 tmp
 TODO.md
 .env
+dist/
