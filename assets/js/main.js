@@ -67,10 +67,12 @@
     function burgerAria() {
         var burger = document.querySelector('.gh-burger');
         if (!burger) return;
-        burger.addEventListener('click', function () {
+        function syncBurgerAria() {
             var open = document.body.classList.contains('is-head-open');
             burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
+        }
+        new MutationObserver(syncBurgerAria).observe(document.body, {attributes: true, attributeFilter: ['class']});
+        syncBurgerAria();
     }
 
     var memberPrefixes = ['joven', 'alquimista', 'ilustre', 'venerable', 'honorable', 'noble'];
