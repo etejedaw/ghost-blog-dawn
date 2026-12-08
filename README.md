@@ -7,9 +7,9 @@ Fork personalizado del tema [Dawn](https://github.com/TryGhost/Dawn) para [blog.
 - **Posts por pagina:** 10 (original: 5)
 - **Estrella en destacados:** Visible en todos los posts marcados como featured, sin importar visibilidad (original: oculta o inconsistente)
 - **Boton Share:** Visible solo en posts, no en pages. Estilo propio con borde redondeado
-- **Imagen de tag:** Oculta en la pagina del tag (se mantiene para metadatos/SEO)
-- **Paleta de colores:** Alineada con [etejeda.dev](https://etejeda.dev) (`#8b5cf6` purpura como acento)
-- **Fuente:** Inter (en lugar de Mulish, removida del bundle)
+- **Imagen de tag:** Oculta por defecto en la pagina del tag (se mantiene para metadatos/SEO). Setting custom `show_tag_feature_image` para mostrarla desde Ghost Admin
+- **Paleta de colores:** Pergamino alineada con [etejeda.dev](https://etejeda.dev) en light y dark mode. Acento fijado por el tema (`#9c5e10` en light, `#e0a93b` en dark), por encima del accent color de Ghost Admin
+- **Fuente:** Inter como sans-serif en lugar de Mulish. Mulish se conserva en el bundle como en el original, pero no se descarga mientras ningun estilo la use
 - **Lora con `font-display: swap`** para evitar FOIT
 - **Light mode:** Background del navbar igualado al body
 - **Dark mode:** Backgrounds suavizados para lectura nocturna comoda y contraste de grises ajustado para cumplir WCAG AA
@@ -35,18 +35,21 @@ Fork personalizado del tema [Dawn](https://github.com/TryGhost/Dawn) para [blog.
 - **Saludo de bienvenida en home para members:** "Bienvenido al Grimorio, {nombre}" arriba del feed. Pool de 10 frases distintas y 6 prefijos invariables (joven/alquimista/ilustre/venerable/honorable/noble) que se eligen al azar en cada visita. El nombre va destacado en color accent. Si el member no tiene nombre configurado, se usa "joven aprendiz" sin prefijo
 - **Aniversario del member en home:** Linea sutil bajo el saludo: "Llevas X dias/meses/años en el Grimorio". Calculado desde `created_at` (fetch a `/members/api/member/` ya que Ghost no expone ese campo en Handlebars). No aparece para members con menos de 1 dia
 - **Despedida personalizada al final del post:** Solo para members logueados. Mismo sistema de prefijos random que el saludo, con pool de 10 frases de cierre ("Otro pergamino completado", "Hasta el proximo pergamino", etc.). Centralizado: prefijos y funcion de render compartidos entre saludo y despedida en `assets/js/main.js`
+- **Traduccion al espanol (`locales/es.json`) con tono del Grimorio:** "pergaminos" para posts, "Aprendices" para members y textos tematicos en la pagina de sitio privado ("Acceso del guardian del Grimorio", "¡Ya eres aprendiz del Grimorio!"). Errores y campos de formulario se mantienen neutros para no perder claridad
+- **Titulo de comentarios traducible:** El heading "Member discussion" pasa por `{{t}}` (en el original esta hardcodeado en ingles) y se muestra como "Conversacion entre Aprendices"
 - **Partial `member-name` reutilizable:** Centraliza el fallback "joven aprendiz" cuando `@member.name` esta vacio. Usado tanto en 404 como en saludo del home
 
 ## Configuracion en Ghost Admin
 
-- **Accent color:** `#8b5cf6` (Settings > Design > Brand)
+- **Accent color:** El tema lo fija con su paleta, asi que el valor de Settings > Design > Brand no cambia el acento del sitio
 - **Theme settings disponibles** (Settings > Design > Site-wide):
   - Navigation layout (Logo on the left/middle/Stacked)
   - Title font / Body font (sans-serif moderno o serif elegante)
   - Color scheme (Auto/Light/Dark)
   - Logo blanco para dark mode
   - Mostrar featured posts en home + titulo personalizable
-  - Mostrar autor / reading time / related posts en cada post
+  - Mostrar autor / reading time / related posts / tabla de contenidos en cada post
+  - Mostrar la imagen destacada en la pagina de tag (desactivado por defecto)
 
 ## Deploy
 
@@ -67,6 +70,8 @@ npm run dev
 ```
 
 Los archivos CSS source estan en `/assets/css/` y se compilan con Gulp a `/assets/built/`.
+
+**Traducciones:** `gulp build` regenera `locales/en.json`, `locales/context.json` y los demas idiomas que trae el paquete `@tryghost/theme-translations`, asi que no se editan a mano. Los overrides locales van en `locales-local/<idioma>.json` (hoy `fr.json`, con traducciones del upstream que el paquete aun no publica; se puede borrar cuando el paquete las incluya). `locales/es.json` no viene en el paquete y se edita directamente.
 
 ## Pruebas locales con Docker
 
@@ -116,6 +121,14 @@ git merge upstream/main
 ```
 
 Algunos archivos divergen significativamente del upstream (`assets/js/main.js`, `partials/featured-posts.hbs`, `default.hbs`, multiples CSS): esperar conflictos al mergear.
+
+Conflictos habituales y como resolverlos:
+
+- **`assets/built/*`** (modificado en upstream, borrado aqui): `git rm` sobre esos archivos; estan en `.gitignore` y el deploy los compila
+- **`package.json`:** tomar las versiones nuevas de las dependencias y conservar nombre, version, settings custom, scripts de `populate` y `@tryghost/admin-api`
+- **`package-lock.json`:** upstream usa pnpm, asi que el lock de npm no se actualiza con el merge. Correr `npm install` y commitear el lock, o `npm ci` fallara en el deploy
+
+Despues del merge: `npx gulp build` y `npm test` (gscan) antes de hacer push.
 
 ## Licencia
 
