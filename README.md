@@ -9,8 +9,8 @@ Fork personalizado del tema [Dawn](https://github.com/TryGhost/Dawn) para [blog.
 - **Boton Share:** Visible solo en posts, no en pages. Estilo propio con borde redondeado
 - **Imagen de tag:** Oculta por defecto en la pagina del tag (se mantiene para metadatos/SEO). Setting custom `show_tag_feature_image` para mostrarla desde Ghost Admin
 - **Paleta de colores:** Pergamino alineada con [etejeda.dev](https://etejeda.dev) en light y dark mode. Acento fijado por el tema (`#9c5e10` en light, `#e0a93b` en dark), por encima del accent color de Ghost Admin
-- **Fuente:** Inter como sans-serif en lugar de Mulish. Mulish se conserva en el bundle como en el original, pero no se descarga mientras ningun estilo la use
-- **Lora con `font-display: swap`** para evitar FOIT
+- **Fuente:** Inter como sans-serif en lugar de Mulish, incluida en el tema igual que Lora (subset latin, pesos 400/500/600/700/800 y cursiva 400/700, woff2 + woff, de [Fontsource](https://fontsource.org/fonts/inter), licencia OFL). Mulish se conserva en el bundle como en el original, pero no se descarga mientras ningun estilo la use
+- **Inter y Lora con `font-display: swap`** para evitar FOIT
 - **Light mode:** Background del navbar igualado al body
 - **Dark mode:** Backgrounds suavizados para lectura nocturna comoda y contraste de grises ajustado para cumplir WCAG AA
 - **Theme toggle manual:** Boton sol/luna en el header con persistencia entre navegacion (se resetea al recargar la pagina). Override del `prefers-color-scheme` del SO
