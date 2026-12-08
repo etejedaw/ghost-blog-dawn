@@ -92,7 +92,7 @@ npm run populate
 ```
 
 Compila los assets primero (hook `prepopulate` → `gulp build`, para que Ghost no sirva un bundle viejo) y ejecuta en orden:
-- `populate:admin` — espera a Ghost, crea owner (`owner@local.test` / `aprendizlocal`), crea integracion `Local Seed`, guarda el admin API key en `.ghost-local.json` (gitignored), activa el tema y configura branding (accent `#8b5cf6`, locale `es`, description).
+- `populate:admin` — espera a Ghost, crea owner (`owner@local.test` / `aprendizlocal`), crea integracion `Local Seed`, guarda el admin API key en `.ghost-local.json` (gitignored), activa el tema y configura branding (accent `#9c5e10`, locale `es`, description).
 - `populate:users` — 4 members con distintas variantes (con/sin nombre, con notas).
 - `populate:articles` — 7 posts cubriendo casos de render: featured con cover, sin cover, members-only, paid-only, serie de 3 partes (para `series-posts.hbs`), draft. Mas 1 page.
 

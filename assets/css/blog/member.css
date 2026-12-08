@@ -19,7 +19,7 @@
 }
 
 .member-greeting-name {
-    color: var(--ghost-accent-color, #8b5cf6);
+    color: var(--ghost-accent-color, #9c5e10);
 }
 
 .member-greeting-anniversary {
@@ -54,7 +54,7 @@
 }
 
 .member-farewell-name {
-    color: var(--ghost-accent-color, #8b5cf6);
+    color: var(--ghost-accent-color, #9c5e10);
     font-style: normal;
     font-weight: 600;
 }

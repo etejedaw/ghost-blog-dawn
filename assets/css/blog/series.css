@@ -60,7 +60,7 @@
 }
 
 .series-item-link:hover .series-item-title {
-    color: var(--ghost-accent-color, #8b5cf6);
+    color: var(--ghost-accent-color, #9c5e10);
 }
 
 @media (max-width: 991px) {

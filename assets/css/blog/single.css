@@ -3,7 +3,7 @@
     margin: 0 auto 3rem;
     padding: 0.5rem 0 0.5rem 1.5rem;
     font-size: 1.15rem;
-    border-left: 3px solid var(--ghost-accent-color, #8b5cf6);
+    border-left: 3px solid var(--ghost-accent-color, #9c5e10);
 }
 
 .post-toc-summary {
@@ -11,7 +11,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--ghost-accent-color, #8b5cf6);
+    color: var(--ghost-accent-color, #9c5e10);
     cursor: pointer;
     user-select: none;
     list-style: none;
@@ -62,11 +62,11 @@
 }
 
 .post-toc-item a:hover {
-    color: var(--ghost-accent-color, #8b5cf6);
+    color: var(--ghost-accent-color, #9c5e10);
 }
 
 .post-toc-item.is-active a {
-    color: var(--ghost-accent-color, #8b5cf6);
+    color: var(--ghost-accent-color, #9c5e10);
     font-weight: 600;
 }
 
@@ -162,7 +162,7 @@
     z-index: 9999;
     width: 0;
     height: 3px;
-    background-color: var(--ghost-accent-color, #8b5cf6);
+    background-color: var(--ghost-accent-color, #9c5e10);
     transition: width 0.1s linear;
     pointer-events: none;
 }
