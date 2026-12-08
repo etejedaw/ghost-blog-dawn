@@ -79,6 +79,10 @@
             "white_logo_for_dark_mode": {
                 "type": "image"
             },
+            "show_tag_feature_image": {
+                "type": "boolean",
+                "default": false
+            },
             "show_featured_posts": {
                 "type": "boolean",
                 "default": true,
@@ -125,7 +129,7 @@
     "devDependencies": {
         "@tryghost/admin-api": "^1.14.8",
         "@tryghost/shared-theme-assets": "2.7.5",
-        "@tryghost/theme-translations": "^0.0.9",
+        "@tryghost/theme-translations": "^0.0.22",
         "autoprefixer": "10.7.1",
         "beeper": "2.1.0",
         "cssnano": "10.0.1",

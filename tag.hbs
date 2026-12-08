@@ -13,6 +13,13 @@
                 <div class="tag-description">{{description}}</div>
             {{/if}}
 
+            {{#if @custom.show_tag_feature_image}}
+            {{#if feature_image}}
+                <div class="tag-media u-placeholder horizontal kg-width-wide">
+                    <img class="u-object-fit" srcset="{{> srcset}}" src="{{img_url feature_image size="l"}}" alt="{{name}}">
+                </div>
+            {{/if}}
+            {{/if}}
 
         </div>
 
